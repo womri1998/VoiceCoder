@@ -1,0 +1,67 @@
+{
+  "name": "voicecoder",
+  "displayName": "VoiceCoder",
+  "description": "Voice-first coding assistant extension with OpenAI Realtime and multi-agent bridges.",
+  "version": "0.1.0",
+  "publisher": "voicecoder",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:voicecoder.startSession",
+    "onCommand:voicecoder.stopSession",
+    "onCommand:voicecoder.checkItinerary"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "voicecoder.startSession",
+        "title": "VoiceCoder: Start Voice Session"
+      },
+      {
+        "command": "voicecoder.stopSession",
+        "title": "VoiceCoder: Stop Voice Session"
+      },
+      {
+        "command": "voicecoder.checkItinerary",
+        "title": "VoiceCoder: Check Itinerary Constraints"
+      }
+    ],
+    "configuration": {
+      "title": "VoiceCoder",
+      "properties": {
+        "voicecoder.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:8787",
+          "description": "Backend URL used for token minting and agent bridging."
+        },
+        "voicecoder.defaultAgent": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "claude-code"
+          ],
+          "default": "codex",
+          "description": "Default coding agent target for routed voice instructions."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
